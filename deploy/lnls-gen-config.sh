@@ -96,10 +96,6 @@ for camera_ip in $cameras; do
     prompt prefix "Prefix for camera PVs: "
     [ -n "$prefix" ] || prefix=''
 
-    manufacturer=$(get_feature $camera_ip DeviceVendorName | sed -e "s| ||g")
-    model=$(get_feature $camera_ip DeviceModelName | sed -e "s| |-|g")
-
-    device_version=$(get_feature $camera_ip DeviceVersion)
     width=$(get_feature $camera_ip SensorWidth | cut -d' ' -f 1)
     height=$(get_feature $camera_ip SensorHeight | cut -d' ' -f 1)
 
@@ -125,9 +121,6 @@ for camera_ip in $cameras; do
     environment:
       PREFIX: "$prefix"
       IP_ADDRESS: "$camera_ip"
-      DEVICE_MANUFACTURER: "$manufacturer"
-      DEVICE_MODEL: "$model"
-      DEVICE_VERSION: "$device_version"
       MAX_IMAGE_WIDTH: $width
       MAX_IMAGE_HEIGHT: $height
       MAX_IMAGE_PIXELS: $max_num_pixels
